@@ -6,7 +6,7 @@
 /*   By: jesuserr <jesuserr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 17:01:28 by jesuserr          #+#    #+#             */
-/*   Updated: 2026/11/29 00:02:20 by jesuserr         ###   ########.fr       */
+/*   Updated: 2026/11/29 00:47:58 by jesuserr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,11 +14,19 @@
 
 static bool	fetch(t_data *data);
 static void	decode(t_data *data);
-static void	execute(t_data *data);
 static const t_opcode_func	g_opcodes[16] = {
 	opcode_0, opcode_1, opcode_2, opcode_3, opcode_4, opcode_5,
 	opcode_6, opcode_7, opcode_8, opcode_9, opcode_a, opcode_b,
 	opcode_c, opcode_d, opcode_e, opcode_f};
+
+// Decrements the CHIP-8 delay and sound timers once per timer tick.
+void	update_timers(t_data *data)
+{
+	if (data->chip8.delay_timer > 0)
+		data->chip8.delay_timer--;
+	if (data->chip8.sound_timer > 0)
+		data->chip8.sound_timer--;
+}
 
 // Fetches the next two-byte opcode and advances the program counter.
 // Stops execution when the program counter would leave valid RAM.
@@ -45,12 +53,6 @@ static void	decode(t_data *data)
 	data->opcode_nnn = data->opcode & 0x0FFF;
 }
 
-// Dispatches the opcode to the function selected by its top nibble.
-static void	execute(t_data *data)
-{
-	g_opcodes[data->opcode >> 12](data);
-}
-
 // Waits until the next timer tick and resynchronizes after a late tick.
 void	wait_next_tick(t_data *data)
 {
@@ -62,16 +64,11 @@ void	wait_next_tick(t_data *data)
 		data->next_us = data->current_us;
 }
 
+// Fetches, decodes, and executes one CHIP-8 instruction.
 void	instruction_cycle(t_data *data)
 {
 	if (!fetch(data))
 		return ;
 	decode(data);
-	execute(data);
-	if (data->chip8.program_counter >= START_ADDRESS + data->rom_size)
-		data->running = false;
-	if (data->chip8.delay_timer > 0)
-		data->chip8.delay_timer--;
-	if (data->chip8.sound_timer > 0)
-		data->chip8.sound_timer--;
+	g_opcodes[data->opcode >> 12](data);
 }

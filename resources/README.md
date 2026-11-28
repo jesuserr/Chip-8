@@ -227,6 +227,17 @@ This split keeps rendering and input independent while preserving the existing
 window and keyboard behavior. The Makefile now builds `display.c` and `input.c`
 as separate sources, and `main.c` coordinates both through the emulator loop.
 
+### 2026-11-29 - `bd68c26` - Make the main loop tick on a fixed deadline
+
+The emulator loop now runs with a fixed 60 Hz deadline. Each tick executes
+12 instructions at the configured 720-instruction-per-second rate, renders the
+display, and waits until the next deadline. If a tick is late, the deadline is
+resynchronized instead of accumulating additional delay.
+
+The delay and sound timers are decremented as instructions execute. The
+SDL window and loop now run independently of the per-instruction delay, and a
+new `roms/7-beep.ch8` test ROM is included for the beep milestone.
+
 ## Build and Run
 
 Build the emulator from the repository root:
@@ -253,12 +264,12 @@ Additional test ROMs are available in `roms/`, for example:
 ```sh
 ./chip8 roms/3-corax+.ch8
 ./chip8 roms/6-keypad.ch8
+./chip8 roms/7-beep.ch8
 ```
 
 ## Next Entries
 
-The next development steps are to complete the 60 Hz delay and sound timer
-model, add sound output, and run broader validation against the flags, quirks,
-and keypad ROMs. Remaining opcode edge cases and emulator quirks should be
-resolved during testing. Each step will be added to this diary as its own
-commit.
+The next development steps are to add audible sound output and run broader
+validation against the flags, quirks, keypad, and beep ROMs. Remaining opcode
+edge cases and emulator quirks should be resolved during testing. Each step
+will be added to this diary as its own commit.

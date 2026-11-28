@@ -6,7 +6,7 @@
 /*   By: jesuserr <jesuserr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/25 19:30:51 by jesuserr          #+#    #+#             */
-/*   Updated: 2026/11/28 23:55:38 by jesuserr         ###   ########.fr       */
+/*   Updated: 2026/11/29 00:38:44 by jesuserr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -114,6 +114,7 @@ static const uint8_t	g_font_data[80] = {
 /*********************************** cycle.c **********************************/
 void	instruction_cycle(t_data *data);
 void	wait_next_tick(t_data *data);
+void	update_timers(t_data *data);
 
 /********************************** display.c *********************************/
 bool	init_window(t_data *data);

@@ -6,7 +6,7 @@
 /*   By: jesuserr <jesuserr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/25 19:30:43 by jesuserr          #+#    #+#             */
-/*   Updated: 2026/11/28 23:55:29 by jesuserr         ###   ########.fr       */
+/*   Updated: 2026/11/29 00:38:50 by jesuserr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,8 +42,11 @@ int	main(int argc, char **argv)
 	{
 		process_input_events(&data);
 		if (!data.emu_paused)
+		{
+			update_timers(&data);
 			for (i = 0; i < INSTRUCTION_PER_SEC / TIMER_FREQUENCY; i++)
 				instruction_cycle(&data);
+		}
 		render_display(&data);
 		wait_next_tick(&data);
 	}
