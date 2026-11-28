@@ -6,7 +6,7 @@
 /*   By: jesuserr <jesuserr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 12:43:15 by jesuserr          #+#    #+#             */
-/*   Updated: 2026/11/24 23:24:54 by jesuserr         ###   ########.fr       */
+/*   Updated: 2026/11/28 23:45:09 by jesuserr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,6 @@ bool	init_window(t_data *data)
 	if (data->sdl.renderer == NULL)
 		return (ft_printf("SDL Create Renderer Error: %s\n", SDL_GetError()), \
 			false);
-	data->cycle_delay = CYCLE_DELAY_MS;
 	return (true);
 }
 

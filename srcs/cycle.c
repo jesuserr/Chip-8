@@ -6,7 +6,7 @@
 /*   By: jesuserr <jesuserr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 17:01:28 by jesuserr          #+#    #+#             */
-/*   Updated: 2026/11/24 22:16:12 by jesuserr         ###   ########.fr       */
+/*   Updated: 2026/11/29 00:02:20 by jesuserr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,8 @@ static const t_opcode_func	g_opcodes[16] = {
 	opcode_6, opcode_7, opcode_8, opcode_9, opcode_a, opcode_b,
 	opcode_c, opcode_d, opcode_e, opcode_f};
 
+// Fetches the next two-byte opcode and advances the program counter.
+// Stops execution when the program counter would leave valid RAM.
 static bool	fetch(t_data *data)
 {
 	if (data->chip8.program_counter > RAM_SIZE - 2)
@@ -33,6 +35,7 @@ static bool	fetch(t_data *data)
 	return (true);
 }
 
+// Extracts the opcode fields used to address registers and operands.
 static void	decode(t_data *data)
 {
 	data->opcode_x = (data->opcode & 0x0F00) >> 8;
@@ -42,9 +45,21 @@ static void	decode(t_data *data)
 	data->opcode_nnn = data->opcode & 0x0FFF;
 }
 
+// Dispatches the opcode to the function selected by its top nibble.
 static void	execute(t_data *data)
 {
 	g_opcodes[data->opcode >> 12](data);
+}
+
+// Waits until the next timer tick and resynchronizes after a late tick.
+void	wait_next_tick(t_data *data)
+{
+	data->next_us += 1000000 / TIMER_FREQUENCY;
+	data->current_us = SDL_GetTicks64() * TO_MICROSECS;
+	if (data->current_us < data->next_us)
+		SDL_Delay((data->next_us - data->current_us) / TO_MILLISECS);
+	else
+		data->next_us = data->current_us;
 }
 
 void	instruction_cycle(t_data *data)

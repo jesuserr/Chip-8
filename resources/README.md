@@ -216,6 +216,17 @@ recorded until the corresponding key is released.
 A keypad test ROM was added at `roms/6-keypad.ch8` for validating keypad
 skips, key waits, and keyboard mapping.
 
+### 2026-11-24 - `00071bf` - Split display and input modules
+
+The SDL graphics code was separated by responsibility. `display.c` now owns
+window initialization and cleanup, text overlays, and CHIP-8 display rendering.
+`input.c` owns SDL event polling, Escape and pause controls, and updating the
+16 CHIP-8 keypad states from physical keyboard scancodes.
+
+This split keeps rendering and input independent while preserving the existing
+window and keyboard behavior. The Makefile now builds `display.c` and `input.c`
+as separate sources, and `main.c` coordinates both through the emulator loop.
+
 ## Build and Run
 
 Build the emulator from the repository root:

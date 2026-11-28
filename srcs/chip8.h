@@ -6,7 +6,7 @@
 /*   By: jesuserr <jesuserr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/25 19:30:51 by jesuserr          #+#    #+#             */
-/*   Updated: 2026/11/24 23:31:27 by jesuserr         ###   ########.fr       */
+/*   Updated: 2026/11/28 23:55:38 by jesuserr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,10 @@
 # define DISPLAY_SIZE			(DISPLAY_WIDTH * DISPLAY_HEIGHT)
 # define PIXEL_SIZE				16			// Size of each block in SDL window
 # define RGBA_WHITE				0xFFFFFFFF	// White color in RGBA format
-# define CYCLE_DELAY_MS			16
+# define TIMER_FREQUENCY		60			// Timer frequency in Hz (60 Hz)
+# define INSTRUCTION_PER_SEC	720			// Instructions executed per second
+# define TO_MICROSECS			1000		// Conversion factor ms -> us
+# define TO_MILLISECS			1000		// Conversion factor us -> ms
 
 /*
 ** -.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-
@@ -80,9 +83,10 @@ typedef struct s_data
 	bool			running;
 	t_chip8			chip8;
 	t_sdl_window	sdl;			// SDL window and renderer
-	uint32_t		cycle_delay;	// Delay between game loop iterations in ms
 	bool			emu_paused;		// flag to pause the game loop
 	uint8_t			key_latched;	// latched key value for Fx0A instruction
+	uint64_t		current_us;		// current time in microseconds
+	uint64_t		next_us;		// next time to execute loop in microseconds
 }	t_data;
 
 static const uint8_t	g_font_data[80] = {
@@ -109,6 +113,7 @@ static const uint8_t	g_font_data[80] = {
 */
 /*********************************** cycle.c **********************************/
 void	instruction_cycle(t_data *data);
+void	wait_next_tick(t_data *data);
 
 /********************************** display.c *********************************/
 bool	init_window(t_data *data);
