@@ -6,7 +6,7 @@
 /*   By: jesuserr <jesuserr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/07 21:42:28 by jesuserr          #+#    #+#             */
-/*   Updated: 2026/11/24 23:07:31 by jesuserr         ###   ########.fr       */
+/*   Updated: 2026/11/29 20:35:23 by jesuserr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ void	opcode_0(t_data *data)
 		if (data->chip8.stack_pointer == 0)
 		{
 			ft_printf("Stack underflow at PC=0x%X (RET)\n", \
-				data->chip8.program_counter - 2);
+				data->chip8.program_counter - OPCODE_SIZE);
 			data->running = false;
 			return ;
 		}
@@ -69,7 +69,7 @@ void	opcode_2(t_data *data)
 	if (data->chip8.stack_pointer >= STACK_SIZE)
 	{
 		ft_printf("Stack overflow at PC=0x%X (CALL %x)\n", \
-			data->chip8.program_counter - 2, data->opcode_nnn);
+			data->chip8.program_counter - OPCODE_SIZE, data->opcode_nnn);
 		data->running = false;
 		return ;
 	}
@@ -83,7 +83,7 @@ void	opcode_3(t_data *data)
 {
 	ft_printf("3xnn - SE Vx, byte\n");
 	if (data->chip8.registers[data->opcode_x] == data->opcode_nn)
-		data->chip8.program_counter += 2;
+		data->chip8.program_counter += OPCODE_SIZE;
 }
 
 // Skips the next instruction when Vx differs from the immediate byte.
@@ -91,7 +91,7 @@ void	opcode_4(t_data *data)
 {
 	ft_printf("4xnn - SNE Vx, byte\n");
 	if (data->chip8.registers[data->opcode_x] != data->opcode_nn)
-		data->chip8.program_counter += 2;
+		data->chip8.program_counter += OPCODE_SIZE;
 }
 
 // Skips the next instruction when Vx is equal to Vy.
@@ -100,7 +100,7 @@ void	opcode_5(t_data *data)
 	ft_printf("5xy0 - SE Vx, Vy\n");
 	if (data->chip8.registers[data->opcode_x] == \
 		data->chip8.registers[data->opcode_y])
-		data->chip8.program_counter += 2;
+		data->chip8.program_counter += OPCODE_SIZE;
 }
 
 // Loads the immediate byte into register Vx.
@@ -129,7 +129,7 @@ void	opcode_9(t_data *data)
 	ft_printf("9xy0 - SNE Vx, Vy\n");
 	if (data->chip8.registers[data->opcode_x] != \
 		data->chip8.registers[data->opcode_y])
-		data->chip8.program_counter += 2;
+		data->chip8.program_counter += OPCODE_SIZE;
 }
 
 // Loads the address encoded in the lowest 12 bits of the opcode into I.
@@ -146,10 +146,10 @@ void	opcode_b(t_data *data)
 
 	ft_printf("Bnnn - JP V0, addr\n");
 	addr = data->opcode_nnn + data->chip8.registers[0];
-	if (addr > RAM_SIZE - 2)
+	if (addr > RAM_SIZE - OPCODE_SIZE)
 	{
 		ft_printf("Memory overflow at PC=0x%X (Bnnn)\n", \
-			data->chip8.program_counter - 2);
+			data->chip8.program_counter - OPCODE_SIZE);
 		data->running = false;
 		return ;
 	}
@@ -207,13 +207,13 @@ void	opcode_e(t_data *data)
 	{
 		ft_printf("Ex9E - SKP Vx\n");
 		if (data->chip8.keypad[key])
-			data->chip8.program_counter += 2;
+			data->chip8.program_counter += OPCODE_SIZE;
 	}
 	else if (data->opcode_nn == 0xA1)
 	{
 		ft_printf("ExA1 - SKNP Vx\n");
 		if (!data->chip8.keypad[key])
-			data->chip8.program_counter += 2;
+			data->chip8.program_counter += OPCODE_SIZE;
 	}
 }
 

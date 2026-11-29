@@ -6,7 +6,7 @@
 /*   By: jesuserr <jesuserr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/25 19:30:51 by jesuserr          #+#    #+#             */
-/*   Updated: 2026/11/29 00:38:44 by jesuserr         ###   ########.fr       */
+/*   Updated: 2026/11/29 20:52:37 by jesuserr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,7 @@
 # define INSTRUCTION_PER_SEC	720			// Instructions executed per second
 # define TO_MICROSECS			1000		// Conversion factor ms -> us
 # define TO_MILLISECS			1000		// Conversion factor us -> ms
+# define OPCODE_SIZE			2			// Size of each opcode in bytes
 
 /*
 ** -.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-

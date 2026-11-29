@@ -6,29 +6,38 @@
 /*   By: jesuserr <jesuserr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 20:38:53 by jesuserr          #+#    #+#             */
-/*   Updated: 2026/11/24 23:07:31 by jesuserr         ###   ########.fr       */
+/*   Updated: 2026/11/29 21:08:24 by jesuserr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "chip8.h"
 
-// Stores the decimal digits of Vx in three consecutive bytes at address I.
+// Checks whether I plus an indexed operand would leave CHIP-8 RAM.
+// Reports the overflow and stops execution when the destination is invalid.
+bool	index_overflow(t_data *data, uint8_t x, char *opcode_name)
+{
+	if (data->chip8.index_register + x >= RAM_SIZE)
+	{
+		ft_printf("Memory overflow at PC=0x%X (%s)\n", \
+			data->chip8.program_counter - OPCODE_SIZE, opcode_name);
+		data->running = false;
+		return (true);
+	}
+	return (false);
+}
+
+// Stores the hundreds, tens, and units digits of Vx at address I.
 void	opcode_fx33(t_data *data)
 {
 	uint8_t	value;
 
 	ft_printf("Fx33 - LD B, Vx\n");
-	if (data->chip8.index_register + 2 >= RAM_SIZE)
-	{
-		ft_printf("Memory overflow at PC=0x%X (Fx33)\n", \
-			data->chip8.program_counter - 2);
-		data->running = false;
+	if (index_overflow(data, OPCODE_SIZE, "Fx33"))
 		return ;
-	}
 	value = data->chip8.registers[data->opcode_x];
 	data->chip8.memory[data->chip8.index_register] = value / 100;
 	data->chip8.memory[data->chip8.index_register + 1] = (value / 10) % 10;
-	data->chip8.memory[data->chip8.index_register + 2] = value % 10;
+	data->chip8.memory[data->chip8.index_register + OPCODE_SIZE] = value % 10;
 }
 
 // Transfers registers V0 through Vx to or from memory starting at address I,
@@ -41,23 +50,22 @@ void	opcode_fxn5(t_data *data)
 	if (data->opcode_nn == 0x55)
 	{
 		ft_printf("Fx55 - LD [I], Vx\n");
-		if (data->chip8.index_register + x >= RAM_SIZE)
-		{
-			ft_printf("Memory overflow at PC=0x%X (Fx55)\n", \
-				data->chip8.program_counter - 2);
-			data->running = false;
+		if (index_overflow(data, x, "Fx55"))
 			return ;
-		}
 		for (i = 0; i <= x; i++)
 			data->chip8.memory[data->chip8.index_register + i] = \
 				data->chip8.registers[i];
+		data->chip8.index_register &= 0x0FFF;
 	}
 	else if (data->opcode_nn == 0x65)
 	{
 		ft_printf("Fx65 - LD Vx, [I]\n");
+		if (index_overflow(data, x, "Fx65"))
+			return ;
 		for (i = 0; i <= x; i++)
 			data->chip8.registers[i] = \
 				data->chip8.memory[data->chip8.index_register + i];
+		data->chip8.index_register &= 0x0FFF;
 	}
 	else if (data->opcode_nn == 0x15)
 	{
@@ -66,14 +74,14 @@ void	opcode_fxn5(t_data *data)
 	}
 }
 
-// Copies the current delay timer value into Vx.
+// Copies the current delay timer value into Vx without changing the timer.
 void	opcode_fx07(t_data *data)
 {
 	ft_printf("Fx07 - LD Vx, DT\n");
 	data->chip8.registers[data->opcode_x] = data->chip8.delay_timer;
 }
 
-// Copies the value of Vx into the sound timer.
+// Copies the value of Vx into the sound timer for the next timer tick.
 void	opcode_fx18(t_data *data)
 {
 	ft_printf("Fx18 - LD ST, Vx\n");
@@ -108,7 +116,7 @@ void	opcode_fx0a(t_data *data)
 			return ;
 		}
 	}
-	data->chip8.program_counter -= 2;
+	data->chip8.program_counter -= OPCODE_SIZE;
 }
 
 // Adds Vx to I and keeps the result within the 12-bit address range.

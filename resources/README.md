@@ -234,10 +234,18 @@ The emulator loop now runs with a fixed 60 Hz deadline. Each tick executes
 display, and waits until the next deadline. If a tick is late, the deadline is
 resynchronized instead of accumulating additional delay.
 
-The delay and sound timers are decremented as instructions execute. The
-SDL window and loop now run independently of the per-instruction delay, and a
-new `roms/7-beep.ch8` test ROM is included for the beep milestone.
+The loop uses one 60 Hz fixed-deadline tick for timer scheduling. The SDL
+window and instruction loop now run independently of the per-instruction delay,
+and a new `roms/7-beep.ch8` test ROM is included for the beep milestone.
+### 2026-11-29 - `e775c76` - Make timers tick at 60 Hz
 
+Timer countdown moved out of `instruction_cycle` and into a dedicated
+`update_timers` function. The main loop now calls it once per active 60 Hz tick,
+before executing the 12 instructions in that tick. Delay and sound timers each
+decrement by at most one per timer tick while they remain non-zero.
+
+This decouples timer countdown from CPU instruction speed, so changing the
+instruction rate does not change the timer frequency.
 ## Build and Run
 
 Build the emulator from the repository root:

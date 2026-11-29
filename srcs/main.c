@@ -6,13 +6,13 @@
 /*   By: jesuserr <jesuserr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/25 19:30:43 by jesuserr          #+#    #+#             */
-/*   Updated: 2026/11/29 00:38:50 by jesuserr         ###   ########.fr       */
+/*   Updated: 2026/11/29 20:52:55 by jesuserr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "chip8.h"
 
-void	init_chip8(t_chip8 *chip8)
+static void	init_chip8(t_chip8 *chip8)
 {
 	ft_bzero(chip8, sizeof(t_chip8));
 	chip8->program_counter = START_ADDRESS;

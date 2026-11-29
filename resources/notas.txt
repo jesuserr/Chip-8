@@ -18,4 +18,6 @@ nnn  = opcode & 0x0FFF
 kk   = opcode & 0x00FF
 
 TODOs
-- Protect all data->chip8.program_counter += 2;
+- Sound
+- Debug
+- Quirks

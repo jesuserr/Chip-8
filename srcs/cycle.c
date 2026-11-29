@@ -6,7 +6,7 @@
 /*   By: jesuserr <jesuserr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 17:01:28 by jesuserr          #+#    #+#             */
-/*   Updated: 2026/11/29 00:47:58 by jesuserr         ###   ########.fr       */
+/*   Updated: 2026/11/29 20:52:43 by jesuserr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ void	update_timers(t_data *data)
 // Stops execution when the program counter would leave valid RAM.
 static bool	fetch(t_data *data)
 {
-	if (data->chip8.program_counter > RAM_SIZE - 2)
+	if (data->chip8.program_counter > RAM_SIZE - OPCODE_SIZE)
 	{
 		ft_printf("Memory overflow at PC=0x%X\n", data->chip8.program_counter);
 		data->running = false;
