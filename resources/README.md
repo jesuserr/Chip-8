@@ -246,6 +246,22 @@ decrement by at most one per timer tick while they remain non-zero.
 
 This decouples timer countdown from CPU instruction speed, so changing the
 instruction rate does not change the timer frequency.
+
+### 2026-11-29 - `2c235e4` - Fix `FX` bounds and index register handling
+
+The `FX__` memory handlers gained a shared bounds check that validates `I`
+plus the register or BCD offset before reading or writing RAM. Invalid BCD or
+register transfers now stop execution with a memory-overflow diagnostic.
+
+The implementation also normalizes `I` to 12 bits after `FX55` and `FX65`,
+uses the named two-byte opcode size consistently, and applies the same 12-bit
+address masking to related index operations. These changes reduce duplicated
+bounds logic and keep memory accesses within CHIP-8 address space.
+
+The ROM collection was reorganized into `roms/chip8-test-suite/`,
+`roms/misc/`, and `roms/examples/`, making focused tests and classic example
+programs easier to distinguish.
+
 ## Build and Run
 
 Build the emulator from the repository root:
@@ -260,7 +276,7 @@ The build requires SDL2 and SDL2_gfx because the executable links against
 Run it from the repository root with a CHIP-8 ROM:
 
 ```sh
-./chip8 roms/IBM_Logo.ch8
+./chip8 roms/misc/IBM_Logo.ch8
 ```
 
 The current build opens an SDL window and renders the IBM Logo ROM. Press
@@ -270,14 +286,17 @@ still printed to the terminal.
 Additional test ROMs are available in `roms/`, for example:
 
 ```sh
-./chip8 roms/3-corax+.ch8
-./chip8 roms/6-keypad.ch8
-./chip8 roms/7-beep.ch8
+./chip8 roms/chip8-test-suite/3-corax+.ch8
+./chip8 roms/chip8-test-suite/6-keypad.ch8
+./chip8 roms/chip8-test-suite/7-beep.ch8
 ```
+
+Classic example programs are also available under `roms/examples/`, including
+Pong, Tetris, Invaders, and Tank.
 
 ## Next Entries
 
 The next development steps are to add audible sound output and run broader
-validation against the flags, quirks, keypad, and beep ROMs. Remaining opcode
+validation against the test suite and classic ROM examples. Remaining opcode
 edge cases and emulator quirks should be resolved during testing. Each step
 will be added to this diary as its own commit.
