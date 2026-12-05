@@ -6,7 +6,7 @@
 /*   By: jesuserr <jesuserr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 20:38:53 by jesuserr          #+#    #+#             */
-/*   Updated: 2026/11/29 21:08:24 by jesuserr         ###   ########.fr       */
+/*   Updated: 2026/12/05 20:26:33 by jesuserr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ void	opcode_fx33(t_data *data)
 {
 	uint8_t	value;
 
-	ft_printf("Fx33 - LD B, Vx\n");
+	DEBUG_LOG(data, "Fx33 - LD B, Vx");
 	if (index_overflow(data, OPCODE_SIZE, "Fx33"))
 		return ;
 	value = data->chip8.registers[data->opcode_x];
@@ -49,7 +49,7 @@ void	opcode_fxn5(t_data *data)
 	x = data->opcode_x;
 	if (data->opcode_nn == 0x55)
 	{
-		ft_printf("Fx55 - LD [I], Vx\n");
+		DEBUG_LOG(data, "Fx55 - LD [I], Vx");
 		if (index_overflow(data, x, "Fx55"))
 			return ;
 		for (i = 0; i <= x; i++)
@@ -59,7 +59,7 @@ void	opcode_fxn5(t_data *data)
 	}
 	else if (data->opcode_nn == 0x65)
 	{
-		ft_printf("Fx65 - LD Vx, [I]\n");
+		DEBUG_LOG(data, "Fx65 - LD Vx, [I]");
 		if (index_overflow(data, x, "Fx65"))
 			return ;
 		for (i = 0; i <= x; i++)
@@ -69,7 +69,7 @@ void	opcode_fxn5(t_data *data)
 	}
 	else if (data->opcode_nn == 0x15)
 	{
-		ft_printf("Fx15 - LD DT, Vx\n");
+		DEBUG_LOG(data, "Fx15 - LD DT, Vx");
 		data->chip8.delay_timer = data->chip8.registers[x];
 	}
 }
@@ -77,14 +77,14 @@ void	opcode_fxn5(t_data *data)
 // Copies the current delay timer value into Vx without changing the timer.
 void	opcode_fx07(t_data *data)
 {
-	ft_printf("Fx07 - LD Vx, DT\n");
+	DEBUG_LOG(data, "Fx07 - LD Vx, DT");
 	data->chip8.registers[data->opcode_x] = data->chip8.delay_timer;
 }
 
 // Copies the value of Vx into the sound timer for the next timer tick.
 void	opcode_fx18(t_data *data)
 {
-	ft_printf("Fx18 - LD ST, Vx\n");
+	DEBUG_LOG(data, "Fx18 - LD ST, Vx");
 	data->chip8.sound_timer = data->chip8.registers[data->opcode_x];
 }
 
@@ -93,8 +93,8 @@ void	opcode_fx29(t_data *data)
 {
 	uint8_t	value;
 
+	DEBUG_LOG(data, "Fx29 - LD F, Vx");
 	value = data->chip8.registers[data->opcode_x] & 0x0F;
-	ft_printf("Fx29 - LD F, Vx\n");
 	data->chip8.index_register = FONTSET_START_ADDRESS + value * 5;
 }
 
@@ -104,7 +104,7 @@ void	opcode_fx0a(t_data *data)
 {
 	uint8_t	i;
 
-	ft_printf("Fx0A - LD Vx, K\n");
+	DEBUG_LOG(data, "Fx0A - LD Vx, K");
 	for (i = 0; i < 16; i++)
 	{
 		if (data->chip8.keypad[i] && data->key_latched == 0)
@@ -122,7 +122,7 @@ void	opcode_fx0a(t_data *data)
 // Adds Vx to I and keeps the result within the 12-bit address range.
 void	opcode_fx1e(t_data *data)
 {
-	ft_printf("Fx1E - ADD I, Vx\n");
+	DEBUG_LOG(data, "Fx1E - ADD I, Vx");
 	data->chip8.index_register += data->chip8.registers[data->opcode_x];
 	data->chip8.index_register &= 0x0FFF;
 }

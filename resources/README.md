@@ -262,6 +262,14 @@ The ROM collection was reorganized into `roms/chip8-test-suite/`,
 `roms/misc/`, and `roms/examples/`, making focused tests and classic example
 programs easier to distinguish.
 
+### 2026-11-30 - `341ca59` - Add more ROMs for testing and play
+
+The ROM collection grew with DinoRun and the title screens from the OctoJam
+games. DinoRun is stored in `roms/misc/`, while the OctoJam title ROMs are
+grouped under `roms/octojam/`. These additions broaden the set of programs
+available for checking graphics, input, and general compatibility beyond the
+focused CHIP-8 test suite.
+
 ## Build and Run
 
 Build the emulator from the repository root:
@@ -292,7 +300,8 @@ Additional test ROMs are available in `roms/`, for example:
 ```
 
 Classic example programs are also available under `roms/examples/`, including
-Pong, Tetris, Invaders, and Tank.
+Pong, Tetris, Invaders, and Tank. Additional ROMs include DinoRun in
+`roms/misc/` and OctoJam title screens in `roms/octojam/`.
 
 ## Next Entries
 

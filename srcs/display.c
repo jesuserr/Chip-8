@@ -6,7 +6,7 @@
 /*   By: jesuserr <jesuserr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 12:43:15 by jesuserr          #+#    #+#             */
-/*   Updated: 2026/11/28 23:45:09 by jesuserr         ###   ########.fr       */
+/*   Updated: 2026/12/05 20:43:17 by jesuserr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,7 @@ static void	render_strings(t_data *data)
 	uint16_t	bottom_line;
 
 	bottom_line = PIXEL_SIZE * (1 + DISPLAY_HEIGHT);
-	stringColor(data->sdl.renderer, PIXEL_SIZE, PIXEL_SIZE / 2, \
+	stringColor(data->sdl.renderer, PIXEL_SIZE, PIXEL_SIZE / 4, \
 		"Chip-8 Emulator ", RGBA_WHITE);
 	if (data->emu_paused)
 		stringColor(data->sdl.renderer, PIXEL_SIZE, bottom_line, \
@@ -76,7 +76,7 @@ void	render_display(t_data *data)
 	SDL_Rect	rect;
 	uint8_t		pixel, x, y;
 
-	SDL_SetRenderDrawColor(data->sdl.renderer, 0, 0, 0, 255);
+	SDL_SetRenderDrawColor(data->sdl.renderer, 0, 10, 0, 255);
 	SDL_RenderClear(data->sdl.renderer);
 	rect.w = PIXEL_SIZE - 1;
 	rect.h = PIXEL_SIZE - 1;
@@ -88,9 +88,9 @@ void	render_display(t_data *data)
 			rect.y = PIXEL_SIZE * (y + 1);
 			pixel = data->chip8.display[y * DISPLAY_WIDTH + x];
 			if (pixel == 0x00)
-				SDL_SetRenderDrawColor(data->sdl.renderer, 15, 15, 15, 255);
+				SDL_SetRenderDrawColor(data->sdl.renderer, 10, 30, 10, 255);
 			else
-				SDL_SetRenderDrawColor(data->sdl.renderer, 255, 255, 255, 255);
+				SDL_SetRenderDrawColor(data->sdl.renderer, 51, 255, 51, 255);
 			SDL_RenderFillRect(data->sdl.renderer, &rect);
 		}
 	}

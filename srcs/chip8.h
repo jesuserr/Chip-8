@@ -6,7 +6,7 @@
 /*   By: jesuserr <jesuserr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/25 19:30:51 by jesuserr          #+#    #+#             */
-/*   Updated: 2026/11/29 20:52:37 by jesuserr         ###   ########.fr       */
+/*   Updated: 2026/12/05 21:23:19 by jesuserr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -178,5 +178,18 @@ void	parse_arguments(int argc, char **argv, t_data *data);
 // switch-case block. This keeps instruction selection compact, makes each
 // handler independent, and makes adding or changing opcodes less error-prone.
 typedef void			(*t_opcode_func)(t_data *data);
+
+/*
+** -.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-
+**                        DEBUG LOGGING MACRO
+*/
+
+# define DEBUG_MODE	0
+# if DEBUG_MODE
+#  define DEBUG_LOG(data, msg) \
+   ft_printf("PC [0x%x] - Opcode: %s\n", data->chip8.program_counter, msg)
+# else
+#  define DEBUG_LOG(data, msg) ((void)0)
+# endif
 
 #endif

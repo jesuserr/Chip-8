@@ -6,7 +6,7 @@
 /*   By: jesuserr <jesuserr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 20:38:53 by jesuserr          #+#    #+#             */
-/*   Updated: 2026/11/19 22:25:17 by jesuserr         ###   ########.fr       */
+/*   Updated: 2026/12/05 19:54:36 by jesuserr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 // Copies the value of Vy into Vx.
 void	opcode_8xy0(t_data *data)
 {
-	ft_printf("8xy0 - LD Vx, Vy\n");
+	DEBUG_LOG(data, "8xy0 - LD Vx, Vy");
 	data->chip8.registers[data->opcode_x] = \
 		data->chip8.registers[data->opcode_y];
 }
@@ -23,7 +23,7 @@ void	opcode_8xy0(t_data *data)
 // Performs a bitwise OR of Vx and Vy, storing the result in Vx.
 void	opcode_8xy1(t_data *data)
 {
-	ft_printf("8xy1 - OR Vx, Vy\n");
+	DEBUG_LOG(data, "8xy1 - OR Vx, Vy");
 	data->chip8.registers[data->opcode_x] |= \
 		data->chip8.registers[data->opcode_y];
 	data->chip8.registers[0xF] = 0;
@@ -32,7 +32,7 @@ void	opcode_8xy1(t_data *data)
 // Performs a bitwise AND of Vx and Vy, storing the result in Vx.
 void	opcode_8xy2(t_data *data)
 {
-	ft_printf("8xy2 - AND Vx, Vy\n");
+	DEBUG_LOG(data, "8xy2 - AND Vx, Vy");
 	data->chip8.registers[data->opcode_x] &= \
 		data->chip8.registers[data->opcode_y];
 	data->chip8.registers[0xF] = 0;
@@ -41,7 +41,7 @@ void	opcode_8xy2(t_data *data)
 // Performs a bitwise XOR of Vx and Vy, storing the result in Vx.
 void	opcode_8xy3(t_data *data)
 {
-	ft_printf("8xy3 - XOR Vx, Vy\n");
+	DEBUG_LOG(data, "8xy3 - XOR Vx, Vy");
 	data->chip8.registers[data->opcode_x] ^= \
 		data->chip8.registers[data->opcode_y];
 	data->chip8.registers[0xF] = 0;
@@ -52,7 +52,7 @@ void	opcode_8xy4(t_data *data)
 {
 	uint16_t	sum;
 
-	ft_printf("8xy4 - ADD Vx, Vy\n");
+	DEBUG_LOG(data, "8xy4 - ADD Vx, Vy");
 	sum = (uint16_t)data->chip8.registers[data->opcode_x] + \
 		(uint16_t)data->chip8.registers[data->opcode_y];
 	data->chip8.registers[data->opcode_x] = (uint8_t)(sum & 0x00FF);
@@ -67,7 +67,7 @@ void	opcode_8xy5(t_data *data)
 {
 	uint8_t	vx, vy;
 
-	ft_printf("8xy5 - SUB Vx, Vy\n");
+	DEBUG_LOG(data, "8xy5 - SUB Vx, Vy");
 	vx = data->chip8.registers[data->opcode_x];
 	vy = data->chip8.registers[data->opcode_y];
 	data->chip8.registers[data->opcode_x] = vx - vy;
@@ -82,7 +82,7 @@ void	opcode_8xy6(t_data *data)
 {
 	uint8_t	vy;
 
-	ft_printf("8xy6 - SHR Vx {, Vy}\n");
+	DEBUG_LOG(data, "8xy6 - SHR Vx {, Vy}");
 	vy = data->chip8.registers[data->opcode_y];
 	data->chip8.registers[data->opcode_x] = vy >> 1;
 	if (vy & 0x01)
@@ -96,7 +96,7 @@ void	opcode_8xy7(t_data *data)
 {
 	uint8_t	vx, vy;
 
-	ft_printf("8xy7 - SUBN Vx, Vy\n");
+	DEBUG_LOG(data, "8xy7 - SUBN Vx, Vy");
 	vx = data->chip8.registers[data->opcode_x];
 	vy = data->chip8.registers[data->opcode_y];
 	data->chip8.registers[data->opcode_x] = vy - vx;
@@ -111,7 +111,7 @@ void	opcode_8xye(t_data *data)
 {
 	uint8_t	vy;
 
-	ft_printf("8xyE - SHL Vx {, Vy}\n");
+	DEBUG_LOG(data, "8xyE - SHL Vx {, Vy}");
 	vy = data->chip8.registers[data->opcode_y];
 	data->chip8.registers[data->opcode_x] = vy << 1;
 	if (vy & 0x80)

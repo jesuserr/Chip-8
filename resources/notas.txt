@@ -19,5 +19,4 @@ kk   = opcode & 0x00FF
 
 TODOs
 - Sound
-- Debug
 - Quirks
