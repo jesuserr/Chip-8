@@ -270,38 +270,20 @@ grouped under `roms/octojam/`. These additions broaden the set of programs
 available for checking graphics, input, and general compatibility beyond the
 focused CHIP-8 test suite.
 
+### 2026-12-05 - `a995a42` - Add gated opcode logging and phosphor colors
+
+Opcode descriptions can now be logged through the `DEBUG_LOG` macro. Logging
+is disabled by default with `DEBUG_MODE` set to `0` in `srcs/chip8.h`; enabling
+the flag adds the current program counter and instruction description to the
+terminal output without keeping per-instruction logging in normal runs.
+
+The SDL display changed to a green phosphor palette, with dim green inactive
+pixels and bright green active pixels on a very dark green background.
+
 ## Build and Run
 
-Build the emulator from the repository root:
-
-```sh
-make
-```
-
-The build requires SDL2 and SDL2_gfx because the executable links against
-`-lSDL2` and `-lSDL2_gfx`.
-
-Run it from the repository root with a CHIP-8 ROM:
-
-```sh
-./chip8 roms/misc/IBM_Logo.ch8
-```
-
-The current build opens an SDL window and renders the IBM Logo ROM. Press
-`Escape` to quit, or `Space` / `P` to pause and resume. Debug information is
-still printed to the terminal.
-
-Additional test ROMs are available in `roms/`, for example:
-
-```sh
-./chip8 roms/chip8-test-suite/3-corax+.ch8
-./chip8 roms/chip8-test-suite/6-keypad.ch8
-./chip8 roms/chip8-test-suite/7-beep.ch8
-```
-
-Classic example programs are also available under `roms/examples/`, including
-Pong, Tetris, Invaders, and Tank. Additional ROMs include DinoRun in
-`roms/misc/` and OctoJam title screens in `roms/octojam/`.
+See the [root README](../README.md) for build instructions, usage, controls,
+ROM compatibility notes, and known limitations.
 
 ## Next Entries
 
