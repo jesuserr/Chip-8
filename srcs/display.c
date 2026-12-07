@@ -45,8 +45,8 @@ static void	render_strings(t_data *data)
 
 	bottom_line = PIXEL_SIZE * (1 + DISPLAY_HEIGHT);
 	stringColor(data->sdl.renderer, PIXEL_SIZE, bottom_line, \
-	"'Space or P' to pause - 'M' to toggle sound - '+'/'-' to adjust speed - '0' to reset speed", \
-	RGBA_WHITE);
+	"'Space or P' to pause - 'M' to toggle sound - " \
+	"'+'/'-' to adjust speed - '0' to reset speed", RGBA_WHITE);
 	if (data->emu_paused)
 		stringColor(data->sdl.renderer, DISPLAY_WIDTH / 2 * PIXEL_SIZE, \
 		DISPLAY_HEIGHT / 2 * PIXEL_SIZE, "Paused", RGBA_WHITE);

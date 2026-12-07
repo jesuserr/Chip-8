@@ -302,6 +302,17 @@ audible output rather than only timer behavior.
 Audio initialization and playback are managed in the new `audio.c` module,
 which is included in the build. A working audio device is required at runtime.
 
+### 2026-12-07 - `9a685a7` - Add mute toggle and adjustable instruction rate
+
+The emulator now has runtime controls for sound and CPU speed. Press `M` to
+mute or unmute audio without pausing emulation. Press `+` or `-` to adjust the
+instruction rate in 60-instruction-per-second steps between 180 and 2880;
+press `0` to restore the default 720 instructions per second. The timer
+frequency remains fixed at 60 Hz regardless of the selected instruction rate.
+
+The root README now documents these controls, their limits, and the known
+keyboard-layout limitation of the `+` shortcut.
+
 ## Build and Run
 
 See the [root README](../README.md) for build instructions, usage, controls,
