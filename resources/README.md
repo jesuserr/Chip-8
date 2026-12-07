@@ -291,6 +291,17 @@ and gameplay/test-suite captures.
 The resources diary was simplified to focus on development history, while
 operational details became the responsibility of the root README.
 
+### 2026-12-07 - `16e1f10` - Add sound-timer audio
+
+SDL2 audio now produces a 440 Hz square-wave beep while the CHIP-8 sound timer
+is active. The callback generates mono signed 16-bit samples at 44.1 kHz and
+preserves waveform phase between audio buffers. Playback follows the sound
+timer and is paused when emulation is paused; the beep ROM now verifies
+audible output rather than only timer behavior.
+
+Audio initialization and playback are managed in the new `audio.c` module,
+which is included in the build. A working audio device is required at runtime.
+
 ## Build and Run
 
 See the [root README](../README.md) for build instructions, usage, controls,
@@ -298,6 +309,6 @@ ROM compatibility notes, and known limitations.
 
 ## Next Entries
 
-The next development steps are broader validation
-against the test suite and classic ROM examples, plus resolving remaining opcode
-edge cases and emulator quirks during testing.
+The next development steps are broader validation against the test suite and
+classic ROM examples, plus resolving remaining opcode edge cases and emulator
+quirks during testing.

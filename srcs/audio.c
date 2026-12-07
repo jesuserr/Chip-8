@@ -6,7 +6,7 @@
 /*   By: jesuserr <jesuserr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 20:39:14 by jesuserr          #+#    #+#             */
-/*   Updated: 2026/12/06 23:54:49 by jesuserr         ###   ########.fr       */
+/*   Updated: 2026/12/07 16:22:17 by jesuserr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,14 +62,14 @@ static void	audio_callback(void *userdata, Uint8 *stream, int len)
 	}
 }
 
-// Plays while the sound timer is active and emulation is unpaused. Changes the
-// SDL device state only when the desired playback state changes.
+// Plays while the sound timer is active, emulation is unpaused, and audio is
+// unmuted. Changes the SDL device state only when playback needs to change.
 void	audio_update(t_data *data)
 {
 	bool	should_play;
 
 	should_play = false;
-	if (data->chip8.sound_timer > 0 && !data->emu_paused)
+	if (data->chip8.sound_timer > 0 && !data->emu_paused && !data->muted_audio)
 		should_play = true;
 	if (should_play != data->audio.playing)
 	{

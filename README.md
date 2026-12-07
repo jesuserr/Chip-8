@@ -32,8 +32,10 @@ The virtual machine has the following characteristics:
   timers, memory, and random values
 - Green-phosphor-style SDL2 graphics
 - SDL2 keyboard input
-- SDL2 audio output: a 440 Hz square-wave beep driven by the sound timer
-- 720 instructions per second and 60 Hz timer updates
+- SDL2 audio output: a 440 Hz square-wave beep driven by the sound timer,
+  muted or unmuted with `M`
+- Adjustable instruction rate (default 720 instructions per second; `+`/`-`
+  change it, `0` resets) and 60 Hz timer updates
 - Bundled example ROMs and Timendus CHIP-8 test ROMs
 - Compile-time opcode tracing via `DEBUG_MODE` in `srcs/chip8.h` (set to `1`
   and rebuild; disabled by default)
@@ -115,8 +117,12 @@ Additional emulator controls:
 | --- | --- |
 | `Esc` | Quit |
 | `Space` or `P` | Pause or resume |
+| `M` | Mute or unmute the beep |
+| `+` / `-` | Increase or decrease the instruction rate by 60 ips |
+| `0` | Reset the instruction rate to 720 ips |
 
-Pausing also silences the sound timer beep.
+The same controls are shown at the bottom of the window. Pausing or muting
+silences the beep; `M` mutes without pausing emulation.
 
 ## ROMs
 
@@ -183,7 +189,8 @@ detailed implementation notes.
 
 - ROM bytes are loaded at memory address `0x200`.
 - The 80-byte hexadecimal font set is stored at `0x050` to `0x09F`.
-- The emulator executes 12 CHIP-8 instructions per 60 Hz frame.
+- By default the emulator executes 12 CHIP-8 instructions per 60 Hz frame;
+  `+`/`-` adjust this between 3 and 48 (180-2880 instructions per second).
 - Timers are decremented at 60 Hz.
 - The sound timer drives a 440 Hz square wave at 44.1 kHz, mono S16.
 - Audio starts on the next 60 Hz tick after `Fx18` sets the sound timer.
@@ -194,7 +201,7 @@ detailed implementation notes.
   window (1024x512 pixel grid plus 16 px margins).
 - Compile-time settings in `srcs/chip8.h` include `DEBUG_MODE` for opcode
   logging, `PIXEL_SIZE` for the display scale, `INSTRUCTION_PER_SEC` for the
-  emulated instruction rate, and `SAMPLE_RATE`, `BEEP_FREQ`, and `BEEP_VOLUME`
+  default instruction rate, and `SAMPLE_RATE`, `BEEP_FREQ`, and `BEEP_VOLUME`
   for audio.
 
 ## Known Limitations
@@ -205,8 +212,11 @@ detailed implementation notes.
 - Unsupported `8xyN` and `FxNN` variants print a diagnostic and execution
   continues; other unrecognized opcodes are silently ignored.
 - ROM files larger than 3584 bytes are rejected.
-- Audio is a fixed 440 Hz square wave at a fixed volume; no volume control is
-  provided.
+- Audio is a fixed 440 Hz square wave at a fixed volume; no volume adjustment
+  is provided.
+- The current instruction rate is not displayed on screen.
+- The `+` speed shortcut is unavailable on layouts where `+` requires `Shift`;
+  the keypad `+`/`-` keys are not mapped.
 
 ## References
 

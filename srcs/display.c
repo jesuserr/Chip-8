@@ -6,7 +6,7 @@
 /*   By: jesuserr <jesuserr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 12:43:15 by jesuserr          #+#    #+#             */
-/*   Updated: 2026/12/06 23:52:46 by jesuserr         ###   ########.fr       */
+/*   Updated: 2026/12/07 18:07:34 by jesuserr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,21 +37,22 @@ bool	init_window(t_data *data)
 	return (true);
 }
 
-// Renders text overlays on the display. Uses SDL2_gfx stringColor for text
-// rendering.
+// Renders the control hints and the paused or muted status indicators using
+// SDL2_gfx stringColor.
 static void	render_strings(t_data *data)
 {
 	uint16_t	bottom_line;
 
 	bottom_line = PIXEL_SIZE * (1 + DISPLAY_HEIGHT);
-	stringColor(data->sdl.renderer, PIXEL_SIZE, PIXEL_SIZE / 4, \
-		"Chip-8 Emulator ", RGBA_WHITE);
+	stringColor(data->sdl.renderer, PIXEL_SIZE, bottom_line, \
+	"'Space or P' to pause - 'M' to toggle sound - '+'/'-' to adjust speed - '0' to reset speed", \
+	RGBA_WHITE);
 	if (data->emu_paused)
-		stringColor(data->sdl.renderer, PIXEL_SIZE, bottom_line, \
-			"Emulation paused", RGBA_WHITE);
-	else
-		stringColor(data->sdl.renderer, PIXEL_SIZE, bottom_line, \
-			"'Space or P' to pause ", RGBA_WHITE);
+		stringColor(data->sdl.renderer, DISPLAY_WIDTH / 2 * PIXEL_SIZE, \
+		DISPLAY_HEIGHT / 2 * PIXEL_SIZE, "Paused", RGBA_WHITE);
+	if (data->muted_audio)
+		stringColor(data->sdl.renderer, PIXEL_SIZE, PIXEL_SIZE / 4, \
+		"Muted", RGBA_WHITE);
 }
 
 // Renders the complete display by clearing screen, drawing all pixels in a grid

@@ -6,7 +6,7 @@
 /*   By: jesuserr <jesuserr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/30 21:41:11 by jesuserr          #+#    #+#             */
-/*   Updated: 2026/11/14 17:25:01 by jesuserr         ###   ########.fr       */
+/*   Updated: 2026/12/07 17:09:38 by jesuserr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,6 +48,8 @@ static void	load_rom(const char *rom_file_path, t_data *data)
 	fclose(rom_file);
 }
 
+// Validates arguments, loads the ROM, and initializes the emulator's run state
+// and default instruction rate.
 void	parse_arguments(int argc, char **argv, t_data *data)
 {
 	if (argc != 2)
@@ -59,4 +61,5 @@ void	parse_arguments(int argc, char **argv, t_data *data)
 	ft_printf("Successfully loaded ROM file: %s ", argv[1]);
 	ft_printf("(%d bytes)\n", (int)data->rom_size);
 	data->running = true;
+	data->ips = INSTRUCTION_PER_SEC;
 }

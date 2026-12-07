@@ -19,8 +19,8 @@ static const t_opcode_func	g_opcodes[16] = {
 	opcode_6, opcode_7, opcode_8, opcode_9, opcode_a, opcode_b,
 	opcode_c, opcode_d, opcode_e, opcode_f};
 
-// Updates playback from the current sound timer and pause state, then
-// decrements the delay and sound timers once per timer tick.
+// Updates playback from the sound timer, pause, and mute states, then
+// decrements both timers once per timer tick.
 void	update_timers(t_data *data)
 {
 	if (data->chip8.delay_timer > 0)

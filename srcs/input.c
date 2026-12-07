@@ -6,7 +6,7 @@
 /*   By: jesuserr <jesuserr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 12:43:15 by jesuserr          #+#    #+#             */
-/*   Updated: 2026/12/06 23:32:26 by jesuserr         ###   ########.fr       */
+/*   Updated: 2026/12/07 18:08:25 by jesuserr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,8 +27,8 @@ static const SDL_Scancode	g_keymap[16] = {
 	SDL_SCANCODE_S, SDL_SCANCODE_D, SDL_SCANCODE_Z, SDL_SCANCODE_C,
 	SDL_SCANCODE_4, SDL_SCANCODE_R, SDL_SCANCODE_F, SDL_SCANCODE_V};
 
-// Processes SDL events: ESC quits, SPACE/P toggles pause, and audio follows the
-// pause state. Mapped scancodes update the CHIP-8 keypad state.
+// Processes SDL events: ESC quits, SPACE/P toggles pause, M toggles audio,
+// +/- adjusts speed, and 0 resets it. Mapped scancodes update the CHIP-8 keys.
 void	process_input_events(t_data *data)
 {
 	SDL_Event		event;
@@ -42,6 +42,16 @@ void	process_input_events(t_data *data)
 		else if (event.type == SDL_KEYDOWN && (event.key.keysym.sym == SDLK_p \
 		|| event.key.keysym.sym == SDLK_SPACE))
 			data->emu_paused = !data->emu_paused;
+		else if (event.type == SDL_KEYDOWN && event.key.keysym.sym == SDLK_m)
+			data->muted_audio = !data->muted_audio;
+		else if (event.type == SDL_KEYDOWN && event.key.keysym.sym == SDLK_PLUS \
+		&& data->ips < INSTRUCTION_PER_SEC * 4)
+			data->ips += TIMER_FREQUENCY;
+		else if (event.type == SDL_KEYDOWN && event.key.keysym.sym == \
+		SDLK_MINUS && data->ips > INSTRUCTION_PER_SEC / 4)
+			data->ips -= TIMER_FREQUENCY;
+		else if (event.type == SDL_KEYDOWN && event.key.keysym.sym == SDLK_0)
+			data->ips = INSTRUCTION_PER_SEC;
 	}
 	audio_update(data);
 	keys = SDL_GetKeyboardState(NULL);

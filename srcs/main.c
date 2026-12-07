@@ -6,7 +6,7 @@
 /*   By: jesuserr <jesuserr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/25 19:30:43 by jesuserr          #+#    #+#             */
-/*   Updated: 2026/12/06 23:46:43 by jesuserr         ###   ########.fr       */
+/*   Updated: 2026/12/07 16:57:12 by jesuserr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,7 @@ int	main(int argc, char **argv)
 		if (!data.emu_paused)
 		{
 			update_timers(&data);
-			for (i = 0; i < INSTRUCTION_PER_SEC / TIMER_FREQUENCY; i++)
+			for (i = 0; i < data.ips / TIMER_FREQUENCY; i++)
 				instruction_cycle(&data);
 		}
 		render_display(&data);

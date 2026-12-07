@@ -6,7 +6,7 @@
 /*   By: jesuserr <jesuserr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/25 19:30:51 by jesuserr          #+#    #+#             */
-/*   Updated: 2026/12/06 23:44:57 by jesuserr         ###   ########.fr       */
+/*   Updated: 2026/12/07 18:03:54 by jesuserr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,6 +99,8 @@ typedef struct s_data
 	uint64_t		current_us;		// current time in microseconds
 	uint64_t		next_us;		// next time to execute loop in microseconds
 	t_sdl_audio		audio;			// SDL audio device
+	bool			muted_audio;	// flag to toggle audio on/off
+	uint16_t		ips;			// instructions per second
 }	t_data;
 
 static const uint8_t	g_font_data[80] = {
