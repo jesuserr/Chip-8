@@ -6,7 +6,7 @@
 /*   By: jesuserr <jesuserr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 17:01:28 by jesuserr          #+#    #+#             */
-/*   Updated: 2026/11/29 20:52:43 by jesuserr         ###   ########.fr       */
+/*   Updated: 2026/12/07 00:58:18 by jesuserr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,11 +19,13 @@ static const t_opcode_func	g_opcodes[16] = {
 	opcode_6, opcode_7, opcode_8, opcode_9, opcode_a, opcode_b,
 	opcode_c, opcode_d, opcode_e, opcode_f};
 
-// Decrements the CHIP-8 delay and sound timers once per timer tick.
+// Updates playback from the current sound timer and pause state, then
+// decrements the delay and sound timers once per timer tick.
 void	update_timers(t_data *data)
 {
 	if (data->chip8.delay_timer > 0)
 		data->chip8.delay_timer--;
+	audio_update(data);
 	if (data->chip8.sound_timer > 0)
 		data->chip8.sound_timer--;
 }

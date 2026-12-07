@@ -6,7 +6,7 @@
 /*   By: jesuserr <jesuserr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 12:43:15 by jesuserr          #+#    #+#             */
-/*   Updated: 2026/12/05 20:43:17 by jesuserr         ###   ########.fr       */
+/*   Updated: 2026/12/06 23:52:46 by jesuserr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,16 +14,15 @@
 
 static void	render_strings(t_data *data);
 
-// Initializes SDL subsystems and creates a centered borderless window with
-// renderer for graphical display. Window dimensions are calculated based on
-// display size multiplied by scale factor. Returns true on success, false on
-// any SDL error. Must be called before any SDL rendering operations.
+// Initializes SDL video and creates a centered borderless window with a
+// renderer. Dimensions are based on the display size and scale factor. Returns
+// false on SDL errors and must be called before rendering.
 bool	init_window(t_data *data)
 {
 	int	width, height;
 
-	if (SDL_Init(SDL_INIT_EVERYTHING) != 0)
-		return (ft_printf("SDL Init Error: %s\n", SDL_GetError()), false);
+	if (SDL_Init(SDL_INIT_VIDEO) != 0)
+		return (ft_printf("SDL Video Init Error: %s\n", SDL_GetError()), false);
 	width = (DISPLAY_WIDTH + 2) * PIXEL_SIZE;
 	height = (DISPLAY_HEIGHT + 2) * PIXEL_SIZE;
 	data->sdl.window = SDL_CreateWindow(NULL, SDL_WINDOWPOS_CENTERED, \
@@ -36,18 +35,6 @@ bool	init_window(t_data *data)
 		return (ft_printf("SDL Create Renderer Error: %s\n", SDL_GetError()), \
 			false);
 	return (true);
-}
-
-// Cleans up SDL resources by destroying renderer and window, then quits SDL.
-// Should be called during program cleanup to prevent memory leaks (even so, SDL
-// library has several leaks at exit).
-void	destroy_window(t_data *data)
-{
-	if (data->sdl.renderer)
-		SDL_DestroyRenderer(data->sdl.renderer);
-	if (data->sdl.window)
-		SDL_DestroyWindow(data->sdl.window);
-	SDL_Quit();
 }
 
 // Renders text overlays on the display. Uses SDL2_gfx stringColor for text

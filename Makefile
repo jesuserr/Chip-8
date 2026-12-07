@@ -6,7 +6,7 @@
 #    By: jesuserr <jesuserr@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/10/25 19:31:01 by jesuserr          #+#    #+#              #
-#    Updated: 2026/11/24 23:28:09 by jesuserr         ###   ########.fr        #
+#    Updated: 2026/12/06 20:39:53 by jesuserr         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -14,7 +14,7 @@ LIBFT_DIR = libft/
 
 NAME = chip8
 SRCS = cycle.c display.c input.c main.c opcodes.c opcodes_8xyn.c \
-	   opcodes_fxnn.c parser.c
+	   opcodes_fxnn.c parser.c audio.c
 
 PATH_SRCS = ./srcs/
 PATH_OBJS = ./srcs/objs/

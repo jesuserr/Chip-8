@@ -6,7 +6,7 @@
 /*   By: jesuserr <jesuserr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/25 19:30:43 by jesuserr          #+#    #+#             */
-/*   Updated: 2026/11/29 20:52:55 by jesuserr         ###   ########.fr       */
+/*   Updated: 2026/12/06 23:46:43 by jesuserr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,20 @@ static void	init_chip8(t_chip8 *chip8)
 	chip8->program_counter = START_ADDRESS;
 	ft_memcpy(chip8->memory + FONTSET_START_ADDRESS, g_font_data, FONTSET_SIZE);
 	srand(time(NULL));
+}
+
+// Cleans up SDL resources by closing audio, destroying the renderer and window,
+// then quitting SDL. Should be called during program cleanup to prevent memory
+// leaks (even so, SDL library has several leaks at exit).
+static void	destroy_window_and_audio(t_data *data)
+{
+	if (data->audio.audio_device)
+		SDL_CloseAudioDevice(data->audio.audio_device);
+	if (data->sdl.renderer)
+		SDL_DestroyRenderer(data->sdl.renderer);
+	if (data->sdl.window)
+		SDL_DestroyWindow(data->sdl.window);
+	SDL_Quit();
 }
 
 /*
@@ -32,9 +46,9 @@ int	main(int argc, char **argv)
 	ft_bzero(&data, sizeof(t_data));
 	init_chip8(&data.chip8);
 	parse_arguments(argc, argv, &data);
-	if (!init_window(&data))
+	if (!init_window(&data) || !init_audio(&data))
 	{
-		destroy_window(&data);
+		destroy_window_and_audio(&data);
 		return (EXIT_FAILURE);
 	}
 	data.next_us = SDL_GetTicks64() * TO_MICROSECS;
@@ -50,6 +64,6 @@ int	main(int argc, char **argv)
 		render_display(&data);
 		wait_next_tick(&data);
 	}
-	destroy_window(&data);
+	destroy_window_and_audio(&data);
 	return (EXIT_SUCCESS);
 }

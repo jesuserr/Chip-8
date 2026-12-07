@@ -237,6 +237,7 @@ resynchronized instead of accumulating additional delay.
 The loop uses one 60 Hz fixed-deadline tick for timer scheduling. The SDL
 window and instruction loop now run independently of the per-instruction delay,
 and a new `roms/7-beep.ch8` test ROM is included for the beep milestone.
+
 ### 2026-11-29 - `e775c76` - Make timers tick at 60 Hz
 
 Timer countdown moved out of `instruction_cycle` and into a dedicated
@@ -280,6 +281,16 @@ terminal output without keeping per-instruction logging in normal runs.
 The SDL display changed to a green phosphor palette, with dim green inactive
 pixels and bright green active pixels on a very dark green background.
 
+### 2026-12-05 - `2ffa7c6` - Add the project README and clean ROM documentation
+
+A comprehensive project README was added at the repository root. It documents
+build and run instructions, controls, ROM directories, CHIP-8 compatibility
+choices, project structure, implementation notes, known limitations, references,
+and gameplay/test-suite captures.
+
+The resources diary was simplified to focus on development history, while
+operational details became the responsibility of the root README.
+
 ## Build and Run
 
 See the [root README](../README.md) for build instructions, usage, controls,
@@ -287,7 +298,6 @@ ROM compatibility notes, and known limitations.
 
 ## Next Entries
 
-The next development steps are to add audible sound output and run broader
-validation against the test suite and classic ROM examples. Remaining opcode
-edge cases and emulator quirks should be resolved during testing. Each step
-will be added to this diary as its own commit.
+The next development steps are broader validation
+against the test suite and classic ROM examples, plus resolving remaining opcode
+edge cases and emulator quirks during testing.

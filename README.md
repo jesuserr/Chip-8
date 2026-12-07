@@ -2,7 +2,8 @@
 
 A CHIP-8 interpreter written in C, with a 64x32 monochrome display rendered
 through SDL2. It loads binary CHIP-8 ROMs, executes their instructions, and
-provides a 16-key hexadecimal keypad and a 60 Hz timer loop.
+provides a 16-key hexadecimal keypad, a 60 Hz timer loop, and a square-wave
+beep for the sound timer.
 
 A short gameplay capture of the bundled DinoRun ROM, including a jump with `W`:
 
@@ -20,8 +21,7 @@ The virtual machine has the following characteristics:
 - A 16-entry stack
 - A 64x32 pixel display
 - A 16-key hexadecimal keypad
-- Delay and sound timers (the sound timer is implemented, but no audio is
-  produced yet)
+- Delay and sound timers, with an audible square-wave beep
 - Built-in font data for hexadecimal characters
 
 ## Features
@@ -32,6 +32,7 @@ The virtual machine has the following characteristics:
   timers, memory, and random values
 - Green-phosphor-style SDL2 graphics
 - SDL2 keyboard input
+- SDL2 audio output: a 440 Hz square-wave beep driven by the sound timer
 - 720 instructions per second and 60 Hz timer updates
 - Bundled example ROMs and Timendus CHIP-8 test ROMs
 - Compile-time opcode tracing via `DEBUG_MODE` in `srcs/chip8.h` (set to `1`
@@ -44,6 +45,9 @@ The emulator requires a C compiler and the following libraries:
 - SDL2
 - SDL2_gfx
 - A POSIX-compatible build environment and `make`
+
+A working audio playback device is required at runtime; the emulator exits if
+SDL cannot open one.
 
 On Debian or Ubuntu, install the build dependencies with:
 
@@ -80,7 +84,8 @@ Pass exactly one ROM file to the executable:
 ```
 
 The emulator reports an error and exits if no ROM is provided, the ROM cannot
-be opened or read, or it is larger than 3584 bytes.
+be opened or read, or it is larger than 3584 bytes. It also exits if SDL cannot
+initialize video or audio, or cannot open the audio device.
 
 Other useful ROM examples:
 
@@ -111,6 +116,8 @@ Additional emulator controls:
 | `Esc` | Quit |
 | `Space` or `P` | Pause or resume |
 
+Pausing also silences the sound timer beep.
+
 ## ROMs
 
 The `roms/` directory contains:
@@ -129,7 +136,7 @@ in-place shifts and is kept only as a compatibility reference.
 Run the test suite in numeric order: `1-chip8-logo.ch8`, `2-ibm-logo.ch8`,
 `3-corax+.ch8`, `4-flags.ch8`, `5-quirks.ch8`, `6-keypad.ch8`, and
 `7-beep.ch8`. The quirks ROM reports the chosen behavior; the beep ROM
-verifies the sound timer, but this build produces no audio.
+verifies the sound timer and produces an audible beep.
 
 Captures of all seven bundled test ROMs are available here:
 
@@ -159,6 +166,7 @@ srcs/
   parser.c           Command-line parsing and ROM loading
   display.c          SDL2 window and display rendering
   input.c            SDL events and keypad mapping
+  audio.c            SDL2 audio device and square-wave beep
   opcodes.c          Base opcode dispatch and instruction handlers
   opcodes_8xyn.c     8XYN arithmetic and bitwise instructions
   opcodes_fxnn.c     FXNN timer, memory, font, and key instructions
@@ -177,14 +185,17 @@ detailed implementation notes.
 - The 80-byte hexadecimal font set is stored at `0x050` to `0x09F`.
 - The emulator executes 12 CHIP-8 instructions per 60 Hz frame.
 - Timers are decremented at 60 Hz.
+- The sound timer drives a 440 Hz square wave at 44.1 kHz, mono S16.
+- Audio starts on the next 60 Hz tick after `Fx18` sets the sound timer.
 - Sprites XOR their pixels onto the display and set `VF` on a collision.
 - Keyboard key-down state is sampled once per frame, after SDL events are
   processed.
 - The executable deliberately uses a fixed-size, borderless 1056x544 SDL
   window (1024x512 pixel grid plus 16 px margins).
 - Compile-time settings in `srcs/chip8.h` include `DEBUG_MODE` for opcode
-  logging, `PIXEL_SIZE` for the display scale, and `INSTRUCTION_PER_SEC` for
-  the emulated instruction rate.
+  logging, `PIXEL_SIZE` for the display scale, `INSTRUCTION_PER_SEC` for the
+  emulated instruction rate, and `SAMPLE_RATE`, `BEEP_FREQ`, and `BEEP_VOLUME`
+  for audio.
 
 ## Known Limitations
 
@@ -194,6 +205,8 @@ detailed implementation notes.
 - Unsupported `8xyN` and `FxNN` variants print a diagnostic and execution
   continues; other unrecognized opcodes are silently ignored.
 - ROM files larger than 3584 bytes are rejected.
+- Audio is a fixed 440 Hz square wave at a fixed volume; no volume control is
+  provided.
 
 ## References
 

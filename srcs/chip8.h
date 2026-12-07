@@ -6,7 +6,7 @@
 /*   By: jesuserr <jesuserr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/25 19:30:51 by jesuserr          #+#    #+#             */
-/*   Updated: 2026/12/05 21:23:19 by jesuserr         ###   ########.fr       */
+/*   Updated: 2026/12/06 23:44:57 by jesuserr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,9 @@
 # define TO_MICROSECS			1000		// Conversion factor ms -> us
 # define TO_MILLISECS			1000		// Conversion factor us -> ms
 # define OPCODE_SIZE			2			// Size of each opcode in bytes
+# define SAMPLE_RATE			44100		// Audio sample rate in Hz
+# define BEEP_FREQ				440			// Frequency of the beep sound in Hz
+# define BEEP_VOLUME			5000		// Volume of beep sound (0-32767)
 
 /*
 ** -.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-
@@ -72,6 +75,13 @@ typedef struct s_sdl_window
 	SDL_Renderer	*renderer;
 }	t_sdl_window;
 
+typedef struct s_sdl_audio
+{
+	SDL_AudioDeviceID	audio_device;
+	float				phase;
+	bool				playing;
+}	t_sdl_audio;
+
 typedef struct s_data
 {
 	size_t			rom_size;
@@ -88,6 +98,7 @@ typedef struct s_data
 	uint8_t			key_latched;	// latched key value for Fx0A instruction
 	uint64_t		current_us;		// current time in microseconds
 	uint64_t		next_us;		// next time to execute loop in microseconds
+	t_sdl_audio		audio;			// SDL audio device
 }	t_data;
 
 static const uint8_t	g_font_data[80] = {
@@ -112,6 +123,10 @@ static const uint8_t	g_font_data[80] = {
 ** -.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-
 **                        FUNCTION PROTOTYPES
 */
+/*********************************** audio.c **********************************/
+bool	init_audio(t_data *data);
+void	audio_update(t_data *data);
+
 /*********************************** cycle.c **********************************/
 void	instruction_cycle(t_data *data);
 void	wait_next_tick(t_data *data);
@@ -119,7 +134,6 @@ void	update_timers(t_data *data);
 
 /********************************** display.c *********************************/
 bool	init_window(t_data *data);
-void	destroy_window(t_data *data);
 void	render_display(t_data *data);
 
 /*********************************** input.c **********************************/

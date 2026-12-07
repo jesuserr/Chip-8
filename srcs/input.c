@@ -6,7 +6,7 @@
 /*   By: jesuserr <jesuserr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 12:43:15 by jesuserr          #+#    #+#             */
-/*   Updated: 2026/11/24 23:25:21 by jesuserr         ###   ########.fr       */
+/*   Updated: 2026/12/06 23:32:26 by jesuserr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,8 +27,8 @@ static const SDL_Scancode	g_keymap[16] = {
 	SDL_SCANCODE_S, SDL_SCANCODE_D, SDL_SCANCODE_Z, SDL_SCANCODE_C,
 	SDL_SCANCODE_4, SDL_SCANCODE_R, SDL_SCANCODE_F, SDL_SCANCODE_V};
 
-// Processes SDL keyboard events: ESC quits the emulator, SPACE/P toggles pause,
-// and mapped scancodes update the CHIP-8 keypad state.
+// Processes SDL events: ESC quits, SPACE/P toggles pause, and audio follows the
+// pause state. Mapped scancodes update the CHIP-8 keypad state.
 void	process_input_events(t_data *data)
 {
 	SDL_Event		event;
@@ -43,6 +43,7 @@ void	process_input_events(t_data *data)
 		|| event.key.keysym.sym == SDLK_SPACE))
 			data->emu_paused = !data->emu_paused;
 	}
+	audio_update(data);
 	keys = SDL_GetKeyboardState(NULL);
 	for (i = 0; i < 16; i++)
 		data->chip8.keypad[i] = keys[g_keymap[i]];
