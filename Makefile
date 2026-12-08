@@ -6,7 +6,7 @@
 #    By: jesuserr <jesuserr@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/10/25 19:31:01 by jesuserr          #+#    #+#              #
-#    Updated: 2026/12/06 20:39:53 by jesuserr         ###   ########.fr        #
+#    Updated: 2026/12/08 18:27:51 by jesuserr         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -25,7 +25,7 @@ DEPS = $(addprefix $(PATH_DEPS), $(SRCS:.c=.d))
 
 INCLUDE = -I./ -I./libft/includes/
 RM = rm -f
-CFLAGS = -Wall -Wextra -Werror -pedantic -Wshadow -O2 #-g #-fsanitize=address
+CFLAGS = -Wall -Wextra -Werror -pedantic -Wshadow -O2
 LDFLAGS = -lSDL2 -lSDL2_gfx
 
 NORM = $(addprefix $(PATH_SRCS), $(SRCS)) ./srcs/chip8.h

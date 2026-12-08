@@ -313,6 +313,17 @@ frequency remains fixed at 60 Hz regardless of the selected instruction rate.
 The root README now documents these controls, their limits, and the known
 keyboard-layout limitation of the `+` shortcut.
 
+### 2026-12-07 - `31331ae` - Condense README and format display text
+
+The root README was condensed into a more compact overview of features,
+requirements, controls, ROMs, compatibility, project structure, and known
+limitations while retaining the detailed resources diary and implementation
+notes.
+
+A long display-overlay string in `display.c` was split across source lines so
+it stays easier to read and maintain without changing the controls shown on
+screen.
+
 ## Build and Run
 
 See the [root README](../README.md) for build instructions, usage, controls,

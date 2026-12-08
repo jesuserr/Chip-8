@@ -6,7 +6,7 @@
 /*   By: jesuserr <jesuserr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 12:43:15 by jesuserr          #+#    #+#             */
-/*   Updated: 2026/12/07 18:07:34 by jesuserr         ###   ########.fr       */
+/*   Updated: 2026/12/08 00:25:59 by jesuserr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,8 +48,8 @@ static void	render_strings(t_data *data)
 	"'Space or P' to pause - 'M' to toggle sound - " \
 	"'+'/'-' to adjust speed - '0' to reset speed", RGBA_WHITE);
 	if (data->emu_paused)
-		stringColor(data->sdl.renderer, DISPLAY_WIDTH / 2 * PIXEL_SIZE, \
-		DISPLAY_HEIGHT / 2 * PIXEL_SIZE, "Paused", RGBA_WHITE);
+		stringColor(data->sdl.renderer, DISPLAY_WIDTH / 2.1 * PIXEL_SIZE, \
+		PIXEL_SIZE / 4, "Paused", RGBA_WHITE);
 	if (data->muted_audio)
 		stringColor(data->sdl.renderer, PIXEL_SIZE, PIXEL_SIZE / 4, \
 		"Muted", RGBA_WHITE);

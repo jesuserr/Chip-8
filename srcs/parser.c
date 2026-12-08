@@ -6,7 +6,7 @@
 /*   By: jesuserr <jesuserr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/30 21:41:11 by jesuserr          #+#    #+#             */
-/*   Updated: 2026/12/07 17:09:38 by jesuserr         ###   ########.fr       */
+/*   Updated: 2026/12/08 18:22:34 by jesuserr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,8 @@
 
 static void	load_rom(const char *rom_file_path, t_data *data);
 
+// Opens and validates the ROM, then loads it into CHIP-8 memory at the start
+// address.
 static void	load_rom(const char *rom_file_path, t_data *data)
 {
 	FILE	*rom_file;

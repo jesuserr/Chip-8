@@ -6,12 +6,17 @@
 /*   By: jesuserr <jesuserr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/25 19:30:43 by jesuserr          #+#    #+#             */
-/*   Updated: 2026/12/07 16:57:12 by jesuserr         ###   ########.fr       */
+/*   Updated: 2026/12/08 18:22:43 by jesuserr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "chip8.h"
 
+static void	init_chip8(t_chip8 *chip8);
+static void	destroy_window_and_audio(t_data *data);
+static bool	init_window_and_audio(t_data *data);
+
+// Initializes the CHIP-8 state, program counter, and built-in font data.
 static void	init_chip8(t_chip8 *chip8)
 {
 	ft_bzero(chip8, sizeof(t_chip8));
@@ -34,6 +39,18 @@ static void	destroy_window_and_audio(t_data *data)
 	SDL_Quit();
 }
 
+// Initializes SDL video and audio together, cleaning up partial setup on
+// failure.
+static bool	init_window_and_audio(t_data *data)
+{
+	if (!init_window(data) || !init_audio(data))
+	{
+		destroy_window_and_audio(data);
+		return (false);
+	}
+	return (true);
+}
+
 /*
 ** -.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-.-'-
 **                              MAIN FUNCTION
@@ -46,11 +63,8 @@ int	main(int argc, char **argv)
 	ft_bzero(&data, sizeof(t_data));
 	init_chip8(&data.chip8);
 	parse_arguments(argc, argv, &data);
-	if (!init_window(&data) || !init_audio(&data))
-	{
-		destroy_window_and_audio(&data);
+	if (!init_window_and_audio(&data))
 		return (EXIT_FAILURE);
-	}
 	data.next_us = SDL_GetTicks64() * TO_MICROSECS;
 	while (data.running)
 	{
