@@ -6,7 +6,7 @@
 /*   By: jesuserr <jesuserr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 20:38:53 by jesuserr          #+#    #+#             */
-/*   Updated: 2026/12/05 20:26:33 by jesuserr         ###   ########.fr       */
+/*   Updated: 2026/12/08 19:30:26 by jesuserr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,6 +55,7 @@ void	opcode_fxn5(t_data *data)
 		for (i = 0; i <= x; i++)
 			data->chip8.memory[data->chip8.index_register + i] = \
 				data->chip8.registers[i];
+		data->chip8.index_register += x + 1;
 		data->chip8.index_register &= 0x0FFF;
 	}
 	else if (data->opcode_nn == 0x65)
@@ -65,6 +66,7 @@ void	opcode_fxn5(t_data *data)
 		for (i = 0; i <= x; i++)
 			data->chip8.registers[i] = \
 				data->chip8.memory[data->chip8.index_register + i];
+		data->chip8.index_register += x + 1;
 		data->chip8.index_register &= 0x0FFF;
 	}
 	else if (data->opcode_nn == 0x15)

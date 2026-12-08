@@ -324,6 +324,17 @@ A long display-overlay string in `display.c` was split across source lines so
 it stays easier to read and maintain without changing the controls shown on
 screen.
 
+### 2026-12-08 - `1317a40` - Refactor startup, cleanup, and paused display
+
+`main.c` now delegates SDL initialization and cleanup to named helpers that
+initialize and destroy video and audio together. Partial initialization failures
+close already-created SDL resources before the emulator exits.
+
+The paused indicator moved from the center of the display to the top area,
+leaving the CHIP-8 drawing area uncluttered. A separate `resources/debug.c`
+helper provides opcode, register, program-counter, and index-register output,
+and comments were added around initialization and ROM loading.
+
 ## Build and Run
 
 See the [root README](../README.md) for build instructions, usage, controls,

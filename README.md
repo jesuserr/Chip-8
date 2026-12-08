@@ -107,8 +107,8 @@ not run correctly.
 | --- | --- |
 | `8xy6` / `8xyE` | `Vx = Vy >> 1` / `Vx = Vy << 1`; `VF` receives the shifted-out bit (COSMAC-style) |
 | `Bnnn` | `PC = nnn + V0` (COSMAC-style) |
-| `Fx55` / `Fx65` | `I` is normalized to 12 bits afterward and is not incremented |
-| `8xy1` / `8xy2` / `8xy3` | `VF` is set to `0` |
+| `Fx55` / `Fx65` | `I` advances by `X + 1` and is normalized to 12 bits afterward (COSMAC-style) |
+| `8xy1` / `8xy2` / `8xy3` | `VF` is set to `0` (deterministic choice; the VIP leaves it undefined) |
 | `Dxyn` | Coordinates wrap; drawing is clipped at the edges |
 | Extensions | CHIP-8 only; no CHIP-48/SCHIP/XO-CHIP |
 
